@@ -37,7 +37,8 @@ def _clean(doc: dict) -> dict | None:
     event = {k: doc[k] for k in FIELDS if doc.get(k) is not None}
     # Always derive thumbnails from the file id: scraped drive-storage links expire.
     event["driveFiles"] = [
-        {"id": f["id"], "name": f.get("name") or f["id"], "thumbUrl": drive.thumb_url(f["id"])}
+        {"id": f["id"], "name": f.get("name") or f["id"], "folder": f.get("folder") or "",
+         "thumbUrl": drive.thumb_url(f["id"])}
         for f in doc.get("driveFiles") or [] if f.get("id") and drive.is_folder_id(f["id"])
     ]
     return event
